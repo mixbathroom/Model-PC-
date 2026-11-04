@@ -65,9 +65,9 @@ h1{font-size:36px;font-weight:600;margin:2px 0 0;line-height:1.2}
 .zlist{margin-top:10px;display:flex;flex-direction:column;gap:2px}
 .zrow{display:flex;justify-content:space-between;font-size:15px;padding:7px 0;border-bottom:1px solid var(--line)}
 .zrow span:last-child{color:var(--mut)}
-#s2 td{padding:7px 10px}
-#s2 th{padding:7px 10px}
-#s2 table{margin-top:14px}
+#s2 td{padding:3px 10px}
+#s2 th{padding:5px 10px}
+#s2 table{margin-top:8px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
 .foot{position:absolute;left:56px;right:56px;bottom:16px;display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin-top:10px}
@@ -135,7 +135,25 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
 .btn:hover{background:#2a2870}
 .dd-btn{border-color:#c7c6dc}
 
-#s1 .filters,#td,#tdn{display:none}
+.seg{display:inline-flex;background:#ffffff26;border-radius:10px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:15px;color:#e6e5f5;background:transparent;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600}
+.dd-btn{width:240px}
+#s1 .dd-btn{width:200px}
+#s1 h1{font-size:30px}
+.top>div:first-child{min-width:0}
+#dd,#s1 .filters .lab:nth-of-type(2),#td,#tdn{display:none}
+#s2 .note{margin-top:6px;padding-top:6px}
+
+.prow{display:grid;grid-template-columns:96px 1fr 120px;gap:12px;align-items:center;height:30px;font-size:15px}
+.prow .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--card)}
+.prow .stk i{display:block;height:100%}
+.prow .vv{text-align:right;font-variant-numeric:tabular-nums}.prow .vv span{color:var(--mut);font-size:13px}
+
+.prow{grid-template-columns:78px 1fr 30px 38px 26px 36px 46px !important;gap:6px !important;white-space:nowrap}
+.prow span.n,.prow span.n0{text-align:right;font-variant-numeric:tabular-nums}
+.prow .tot{font-weight:600}.prow .hot{color:var(--org);font-weight:600}
+.prow.ph{height:24px;font-size:12.5px;color:var(--mut)}.prow.ph span{text-align:right}.prow.ph span:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -146,7 +164,7 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
       <div class="eyebrow">รายงานผู้บริหาร · ทีม PC Modern Trade · ข้อมูล ณ 4 พ.ย. 2026</div>
       <h1 id="h1t">สรุปกำลังคน Trade &amp; Modern Trade</h1>
     </div>
-    <div class="filters"><span class="lab">ฝ่าย</span><div class="dd" id="dd"><button type="button" class="dd-btn" id="ddbtn" aria-haspopup="listbox"><span id="ddlab"></span><svg viewBox="0 0 14 14" fill="none" stroke="#6b6a66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l5 5 5-5"/></svg></button><div class="dd-menu" id="ddmenu" role="listbox" aria-multiselectable="true"></div></div></div>
+    <div class="filters"><span class="lab">กลุ่ม</span><div class="seg" id="seg"><button type="button" data-g="all" class="on">ทั้งหมด</button><button type="button" data-g="paint" title="สี (ไม่รวมเคมี)">สี</button><button type="button" data-g="chem">เคมี</button></div><span class="lab" style="margin-left:10px">ฝ่าย</span><div class="dd" id="dd"><button type="button" class="dd-btn" id="ddbtn" aria-haspopup="listbox"><span id="ddlab"></span><svg viewBox="0 0 14 14" fill="none" stroke="#6b6a66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l5 5 5-5"/></svg></button><div class="dd-menu" id="ddmenu" role="listbox" aria-multiselectable="true"></div></div></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="bottom">
@@ -160,20 +178,20 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
       <div class="bars" id="bars"></div>
     </div>
   </div>
-  <div class="foot"><span>ที่มา: Google ชีต "ทะเบียนพนักงาน เข้า - ออก Trade Modern Trade" · ลาออกมีข้อมูลเฉพาะ ส.ค.–ต.ค. 2026 · รับเข้านับเฉพาะผู้ที่ยังอยู่</span><span>1 / 5</span></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน · ลาออกมีข้อมูลเฉพาะ ส.ค.–ต.ค. 2026 · รับเข้านับเฉพาะผู้ที่ยังอยู่</span><span>1 / 6</span></div>
 </section></div>
 
 <div class="wrap"><section class="slide" id="s2">
   <div class="top">
     <div>
       <div class="eyebrow">สรุปรายห้าง · ฝ่าย Modern Trade · ข้อมูล ณ 4 พ.ย. 2026</div>
-      <h1>สรุปรายห้าง Modern Trade</h1>
+      <h1 id="h2t">สรุปรายห้าง Modern Trade</h1>
     </div>
     <div class="filters"><span class="lab">เดือน</span><div class="dd" id="mdd"><button type="button" class="dd-btn sm" id="mbtn" aria-haspopup="listbox"><span id="mlab"></span><svg viewBox="0 0 14 14" fill="none" stroke="#6b6a66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l5 5 5-5"/></svg></button><div class="dd-menu" id="mmenu" role="listbox"></div></div></div>
   </div>
   <table id="tbl"></table>
   <p class="note"><span class="dot"></span>แดง = ขาดตั้งแต่ 10 คน หรือลาออกเกิน 4% ของพนักงาน · ขาดคน = กรอบ − Active (ติดลบ = เกินกรอบ) · กรอบ/Active/พนักงานเป็นค่าปัจจุบัน ไม่เปลี่ยนตามเดือน · "ร้านอื่น ๆ" = ร้านไม่มีรหัสเครือ</p>
-  <div class="foot"><span>ที่มา: Google ชีต "ทะเบียนพนักงาน เข้า - ออก Trade Modern Trade" (แท็บ Manpower, ปัจจุบัน, ลาออก)</span><span>2 / 5</span></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน</span><span>2 / 6</span></div>
 </section></div>
 
 <div class="wrap"><section class="slide" id="s4">
@@ -194,7 +212,29 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
       <div class="bars" id="td" style="gap:12px;margin-top:12px"></div>
     </div>
   </div>
-  <div class="foot"><span>ที่มา: Google ชีต "ทะเบียนพนักงาน เข้า - ออก Trade Modern Trade" (แท็บ ลาออก, ปัจจุบัน) · อายุงานคำนวณจากรหัสพนักงานถึงเดือนที่ลาออก (ระดับเดือน) · นับเฉพาะผู้ลาออกที่มีรหัสพนักงาน</span><span>3 / 5</span></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน · อายุงานคำนวณจากรหัสพนักงานถึงเดือนที่ลาออก (ระดับเดือน) · นับเฉพาะผู้ลาออกที่มีรหัสพนักงาน</span><span>3 / 6</span></div>
+</section></div>
+
+<div class="wrap"><section class="slide" id="s6">
+  <div class="top"><div>
+    <div class="eyebrow">รายงานผู้บริหาร · ทีม PC Modern Trade · ข้อมูล ณ 4 พ.ย. 2026</div>
+    <h1 id="t6t">ผลงานร้านของ PC ที่ลาออก ส.ค.–ต.ค.</h1>
+  </div></div>
+  <div class="kpis k4" id="pk"></div>
+  <div class="bottom">
+    <div class="panel">
+      <h2>จำนวนคนที่ลาออก แยกตามผลงานร้าน <small>ยอดขาย Beger ÷ เป้า</small></h2>
+      <svg id="pchart" viewBox="0 0 700 330" width="100%" role="img" aria-label="จำนวน PC ที่ลาออกแยกตามระดับผลงานร้าน"></svg>
+    </div>
+    <div class="panel">
+      <h2>แยกตามห้าง <small>จำนวนคนที่ลาออก</small></h2>
+      <div class="legend"><span><i style="background:var(--org)"></i>ต่ำ</span><span><i style="background:#8684b4"></i>ปานกลาง</span><span><i style="background:var(--blue)"></i>ดี</span></div>
+      <div id="pchains"></div>
+      <div class="note" id="pnote"></div>
+    </div>
+  </div>
+  <div id="pbn" style="position:absolute;left:56px;right:56px;bottom:42px;font-size:13px;color:var(--mut)"></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน · ไฟล์ Sales out 2026 · ผลงานเป็นของร้าน (PC หลายคนในร้านเดียวกันได้ค่าเท่ากัน)</span><span>4 / 6</span></div>
 </section></div>
 
 <div class="wrap"><section class="slide" id="s5">
@@ -213,7 +253,7 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
       <div class="note" id="unote"></div>
     </div>
   </div>
-  <div class="foot"><span>ที่มา: Google ชีต "ทะเบียนพนักงาน เข้า - ออก Trade Modern Trade" (แท็บ ปัจจุบัน, ลาออก) · แสดงเฉพาะทีมที่มีพนักงานตั้งแต่ 10 คนตามฝ่ายที่เลือก · ทีมของ Sup คนเดียวกันรวมทุกฝ่ายที่เลือก</span><span>4 / 5</span></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน · เฉพาะทีมตั้งแต่ 10 คน (กลุ่มเคมีไม่จำกัด) · รวมทุกฝ่ายที่เลือก</span><span>5 / 6</span></div>
 </section></div>
 
 <div class="wrap"><section class="slide" id="s3">
@@ -229,7 +269,7 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
     <button type="button" class="btn" id="xbtn">Export Excel</button>
   </div>
   <div class="tbox"><table id="stbl"></table></div>
-  <div class="foot"><span>ที่มา: Google ชีต "ทะเบียนพนักงาน เข้า - ออก Trade Modern Trade" (แท็บ Manpower, ปัจจุบัน, ลาออก) · Export จะได้ตามตัวกรองและการเรียงที่เลือก</span><span>5 / 5</span></div>
+  <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน · Export จะได้ตามตัวกรองและการเรียงที่เลือก</span><span>6 / 6</span></div>
 </section></div>
 
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -253,13 +293,15 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     return {sap:a[0],store:a[1],dept:DIC.dept[n(2)],chain:DIC.chain[n(3)],region:DIC.region[n(4)],prov:DIC.prov[n(5)].replace('ปทุุมธานี','ปทุมธานี'),sup:DIC.sup[n(6)],
       plan:n(7),act:n(8),hire:n(9),res:n(10),h:[n(11),n(12),n(13)],x:[n(14),n(15),n(16)]};
   });
-  var D=[
-    {k:'Modern Trade',hc:782,plan:800,act:756,res:73,hire:214},
-    {k:'ขายภูมิภาค',hc:272,plan:297,act:270,res:17,hire:70},
-    {k:'ขายกรุงเทพ',hc:54,plan:76,act:53,res:4,hire:12},
-    {k:'ธุรกิจต่างประเทศ',hc:6,plan:0,act:0,res:0,hire:6},
-    {k:'PC Channel',hc:1,plan:0,act:0,res:0,hire:0}
-  ];
+  var SALL=S;SALL.forEach(function(x){x.chem=/เคมี/.test(x.store)});
+  var grp='all',GL={all:'',paint:'สี',chem:'เคมี'};
+  var HCD={"ขายกรุงเทพ":[54,0],"Modern Trade":[770,12],"ขายภูมิภาค":[272,0],"PC Channel":[1,0],"ธุรกิจต่างประเทศ":[6,0]},HCC={"DH":[80,0],"SR":[10,0],"TWD":[227,12],"HP":[193,0],"HH":[9,0],"โฮมเพ้นท์":[22,0],"SGH":[184,0],"HWH":[24,0],"BTV":[6,0],"ร้านอื่น ๆ":[9,0],"HS":[6,0]};
+  var hcSel=function(v){return grp==='paint'?v[0]:grp==='chem'?v[1]:v[0]+v[1]};
+  function setS(){S=SALL.filter(function(x){return grp==='all'||(grp==='chem')===x.chem})}
+  var D=[{k:'Modern Trade'},{k:'ขายภูมิภาค'},{k:'ขายกรุงเทพ'},{k:'ธุรกิจต่างประเทศ'},{k:'PC Channel'}];
+  function refreshD(){D.forEach(function(d){d.hc=hcSel(HCD[d.k]||[0,0]);d.plan=d.act=d.res=d.hire=0});
+    S.forEach(function(x){D.forEach(function(d){if(d.k===x.dept){d.plan+=x.plan;d.act+=x.act;d.res+=x.res;d.hire+=x.hire}})})}
+  refreshD();
   var REGS=['ภาคกลาง','ภาคตะวันออกเฉียงเหนือ','ภาคเหนือ','ภาคใต้','ภาคตะวันออก','ภาคตะวันตก'];
   var CHAINS=['TWD','HP','SGH','DH','HWH','โฮมเพ้นท์','SR','HH','BTV','HS','ร้านอื่น ๆ'];
   var sel={"Modern Trade":true},month=2;
@@ -271,6 +313,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
   /* ---------- slide 1 ---------- */
   function render(){
+    refreshD();
     var all=isAll(),rows=all?D:D.filter(function(d){return sel[d.k]});
     var t={hc:0,plan:0,act:0,res:0,hire:0};
     rows.forEach(function(d){for(var k in t)t[k]+=d[k]});
@@ -288,14 +331,14 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     menu.appendChild(el('div','dd-sep'));
     D.forEach(function(d){opt(d.k,!all&&!!sel[d.k],function(){if(all)sel={};sel[d.k]=!sel[d.k];render()})});
 
-    document.getElementById('h1t').textContent='สรุปกำลังคน '+(all?'Trade & Modern Trade':rows.map(function(d){return d.k}).join(' + '));
+    document.getElementById('h1t').textContent='สรุปกำลังคน '+(all?'Trade & Modern Trade':rows.map(function(d){return d.k}).join(' + '))+(grp==='all'?'':' · '+GL[grp]);
 
     var k=[
-      ['พนักงานปัจจุบัน',f(t.hc),'คน','ทุกตำแหน่ง',0],
+      ['พนักงาน Active',hasPlan?f(t.act):'—','คน','ในทะเบียน '+f(t.hc)+' คน (ทุกตำแหน่ง)',0],
       ['กรอบอัตรา',hasPlan?f(t.plan):'—','อัตรา','ตาม Manpower',0],
       ['อัตราบรรจุ',hasPlan?p(rate):'—','','Active '+(hasPlan?f(t.act):'—')+' ÷ กรอบ',0],
       ['ขาดคน',hasPlan?f(t.plan-t.act):'—','อัตรา','กรอบ − Active',0],
-      ['ลาออกเฉลี่ย ส.ค.–ต.ค.',p(rm),'ต่อเดือน','รวม 3 เดือน '+f(t.res)+' คน',1]
+      ['ลาออกเฉลี่ย ส.ค.–ต.ค.',p(rm),'ต่อเดือน','รวม '+f(t.res)+' คน ÷ 3 ÷ ในทะเบียน '+f(t.hc),1]
     ];
 
     document.getElementById('kpis').innerHTML=k.map(function(x){
@@ -313,7 +356,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       out+='<div class="bar"><div class="t"><span>'+rg+'</span><span class="num">'+(r==null?'—':p(r))+' · ขาด '+(pl-ac)+'</span></div><div class="tr"><i class="'+(low?'low':'')+'" style="width:'+(r==null?0:Math.min(100,r*100))+'%"></i></div></div>';
     });
     document.getElementById('bars').innerHTML=out||'<div class="note">ฝ่ายที่เลือกไม่มีร้านใน Manpower</div>';
-  chart();if(window.__t4){tenure();sups();stores()}
+  chart();if(window.__t4){chains();tenure();perf();sups();stores()}
   }
 
   function chart(){
@@ -359,8 +402,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   }
   var HC={TWD:239,HP:193,SGH:184,DH:80,HWH:24,'โฮมเพ้นท์':22,SR:10,HH:9,BTV:6,HS:6,'ร้านอื่น ๆ':9};
   function chains(){
-    var m=chainAgg(),i=month;
-    var rows=CHAINS.map(function(c){var o=m[c];o.hc=HC[c];return o});
+    var m=chainAgg(),i=month;document.getElementById('h2t').textContent='สรุปรายห้าง Modern Trade'+(grp==='all'?'':' · '+GL[grp]);
+    var rows=CHAINS.map(function(c){var o=m[c];o.hc=hcSel(HCC[c]||[0,0]);return o});
     var tot={name:'รวม Modern Trade',stores:0,hc:0,plan:0,act:0,hire:[0,0,0],res:[0,0,0]};
     rows.forEach(function(r){tot.stores+=r.stores;tot.hc+=r.hc;tot.plan+=r.plan;tot.act+=r.act;for(var j=0;j<3;j++){tot.hire[j]+=r.hire[j];tot.res[j]+=r.res[j]}});
     var rowHtml=function(r,isTotal){
@@ -420,7 +463,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   function stores(){
     var rows=filtered(),t={plan:0,act:0,res:0,hire:0};
     rows.forEach(function(s){t.plan+=s.plan;t.act+=s.act;t.res+=s.res;t.hire+=s.hire});
-    document.getElementById('h3n').textContent=(isAll()?'':'· '+D.filter(function(x){return sel[x.k]}).map(function(x){return x.k}).join(' + ')+' ')+'('+f(rows.length)+' ร้าน)';
+    document.getElementById('h3n').textContent=(isAll()?'':'· '+D.filter(function(x){return sel[x.k]}).map(function(x){return x.k}).join(' + ')+' ')+(grp==='all'?'':'· '+GL[grp]+' ')+'('+f(rows.length)+' ร้าน)';
     document.getElementById('lede3').innerHTML='กรอบ <b class="num">'+f(t.plan)+'</b> · Active <b class="num">'+f(t.act)+'</b> · ขาดคน <b class="num">'+f(t.plan-t.act)+'</b> · บรรจุ <b class="num">'+(t.plan?p(t.act/t.plan):'—')+'</b> · ลาออก ส.ค.–ต.ค. <b class="num">'+f(t.res)+'</b> คน · รับเข้าปี 2026 <b class="num">'+f(t.hire)+'</b> คน';
     var W=[15.398,7.266,8.997,4.844,12.803,9.516,11.246,3.806,4.498,6.401,7.266,7.958];var head='<colgroup>'+W.map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr>'+COLS.map(function(c){return '<th class="'+c[2]+'" data-k="'+c[0]+'"'+(sort.key===c[0]?' aria-sort="'+(sort.dir>0?'ascending':'descending')+'"':'')+'>'+c[1]+'</th>'}).join('')+'</tr></thead>';
     var body=rows.map(function(s){
@@ -448,10 +491,10 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
   /* ---------- slide 4 ---------- */
   function tenure(){
-    var T='BK8:109,MT8:71,MT8:66,MT8:65,MT8:64,MT8:40,MT8:37,BK8:25,MT8:24,MT8:24,MT8:23,MT8:17,MT8:15,MT8:15,MT8:14,MT8:14,MT8:13,MT8:13,RG8:13,MT8:10,RG8:10,MT8:8,MT8:8,MT8:7,MT8:5,RG8:4,MT8:4,MT8:3,MT8:2,MT8:1,RG8:1,MT9:1,MT9:1,MT9:5,MT9:9,MT9:1,RG9:108,MT9:14,MT9:0,MT9:5,MT9:14,MT9:109,RG9:33,MT9:16,RG9:55,MT9:62,MT9:45,RG9:29,RG9:27,MT9:24,MT9:21,MT9:16,MT9:16,MT9:15,RG9:15,MT9:15,MT9:11,MT9:6,MT9:5,MT9:4,MT9:3,MT9:2,RG9:2,MT9:1,MT9:0,MT9:0,MT10:0,RG10:29,MT10:4,MT10:28,BK10:9,MT10:0,RG10:0,RG10:15,MT10:1,RG10:4,MT10:29,MT10:29,RG10:24,MT10:24,MT10:21,MT10:21,MT10:20,MT10:17,MT10:11,BK10:10,MT10:10,MT10:7,MT10:7,MT10:5,MT10:4,MT10:3,RG9:2'.split(',').map(function(s){var a=s.split(':'),m=a[0].match(/^([A-Z]+)(\d+)$/);return {d:m[1],m:+m[2],t:+a[1]}});
+    var T='BK8:109,MT8:71,MT8:66,MT8:65,MT8:64,MT8:40,MT8:37,BK8:25,MT8:24,MT8:24,MT8:23,MT8:17,MT8:15,MT8:15,MT8:14,MT8:14,MT8:13,MT8:13,RG8:13,MT8:10,RG8:10,MT8:8,MT8:8,MT8:7,MT8:5,RG8:4,MT8:4,MT8:3,MT8:2,MT8:1,RG8:1,MTc9:1,MT9:1,MT9:5,MT9:9,MT9:1,RG9:108,MT9:14,MT9:0,MT9:5,MTc9:14,MT9:109,RG9:33,MT9:16,RG9:55,MT9:62,MT9:45,RG9:29,RG9:27,MT9:24,MT9:21,MT9:16,MTc9:16,MT9:15,RG9:15,MTc9:15,MTc9:11,MT9:6,MT9:5,MT9:4,MT9:3,MT9:2,RG9:2,MTc9:1,MT9:0,MT9:0,MT10:0,RG10:29,MT10:4,MT10:28,BK10:9,MT10:0,RG10:0,RG10:15,MT10:1,RG10:4,MT10:29,MT10:29,RG10:24,MT10:24,MT10:21,MT10:21,MT10:20,MT10:17,MT10:11,BK10:10,MT10:10,MT10:7,MT10:7,MT10:5,MT10:4,MT10:3,RG9:2,MT10:0'.split(',').map(function(s){var a=s.split(':'),m=a[0].match(/^([A-Z]+)(c?)(\d+)$/);return {d:m[1],c:!!m[2],m:+m[3],t:+a[1]}}).filter(function(x){return grp==='all'||(grp==='chem')===x.c});
     var DN={MT:'Modern Trade',RG:'ขายภูมิภาค',BK:'ขายกรุงเทพ'},selD=isAll()?null:D.filter(function(d){return sel[d.k]}).map(function(d){return d.k});
     if(selD)T=T.filter(function(x){return selD.indexOf(DN[x.d])>=0});
-    document.getElementById('t4t').textContent='อายุงานของ PC ที่ลาออก ส.ค.–ต.ค.'+(selD?' · '+selD.join(' + '):'');
+    document.getElementById('t4t').textContent='อายุงานของ PC ที่ลาออก ส.ค.–ต.ค.'+(selD?' · '+selD.join(' + '):'')+(grp==='all'?'':' · '+GL[grp]);
     var n=T.length,avg=function(a){return a.length?a.reduce(function(s,x){return s+x.t},0)/a.length:0};
     if(!n){document.getElementById('tk').innerHTML='';document.getElementById('tchart').innerHTML='<text x="350" y="170" text-anchor="middle" font-size="18" fill="#6b6a66">ฝ่ายที่เลือกไม่มี PC ที่ลาออกใน ส.ค.–ต.ค.</text>';document.getElementById('tm').innerHTML='';document.getElementById('td').innerHTML='';return}
     var ts=T.map(function(x){return x.t}).sort(function(a,b){return a-b}),med=ts[Math.floor(n/2)];
@@ -487,21 +530,57 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   /* ---------- slide 5 ---------- */
   function sups(){
     var DN={MT:'Modern Trade',RG:'ขายภูมิภาค',BK:'ขายกรุงเทพ'},selD=isAll()?null:D.filter(function(d){return sel[d.k]}).map(function(d){return d.k});
-    var M={};'อรพิน อ่อนละมูล|BK|9|1|0|0;ณัฏฐ์วัฒน์ คำเกิด|MT|38|0|1|1;ธนโชติ วงษ์ศรี|MT|39|0|0|2;ณัฐพล สิงห์โต|RG|11|0|0|0;นภัสนันท์ นุกิจ|BK|7|1|0|0;อรวรรณ สวัสดี|RG|21|0|2|0;หนึ่งหทัย เชื้อน้อย|BK|10|0|0|1;ทานตะวัน ภูวรณ์|RG|15|0|1|0;กัฌปนาทมณี อนุมาตย์|RG|17|0|0|0;อภิมน ดินดำ|RG|15|0|1|0;หนึ่งหทัย เชื้อน้อย|MT|22|3|3|1;ก้องเกียรติ ช้อยชาญชัยกุล|RG|20|1|0|1;ณัฐภาสรณ์ ศรีสวัสดิ์|RG|18|0|1|0;ณัฐวุฒิ ตะมะวิโมก|MT|22|0|1|0;วิภารัตน์ พ้วงจำนงค์|RG|7|0|0|0;สุรศักดิ์ สิงห์วี|RG|10|0|0|0;ชุติมันต์ ชัยชนะ|RG|27|1|2|0;นันทวรรณ เงินรัตน์|BK|7|0|0|0;ณัฏฐ์วัฒน์ คำเกิด|RG|13|0|0|1;มินท์มันตา จิโรชชัยเกียรติ|RG|8|0|0|1;ก้องเกียรติ ช้อยชาญชัยกุล|MT|15|0|0|0;กัฌปนาทมณี อนุมาตย์|MT|39|1|2|0;วชิระ บุตรนวน|RG|18|0|0|0;ทวีโชค จันทร์นอก|MT|31|1|0|0;ปุณยนุช แก้วคำสมบัติ|RG|12|0|0|0;วชิระ บุตรนวน|MT|27|0|0|0;สุรศักดิ์ สิงห์วี|MT|35|2|0|2;ทวีโชค จันทร์นอก|RG|10|0|0|0;ณัฐพล สิงห์โต|MT|40|2|0|0;ณัฐวุฒิ ตะมะวิโมก|BK|14|0|0|1;อภิมน ดินดำ|MT|34|1|2|1;เสกสัน พันธุ|MT|42|0|1|0;อรวรรณ สวัสดี|MT|31|1|1|1;สุทธิพงษ์ บัวใหญ่|MT|30|2|1|2;นฤมล แหละหมัด|MT|29|0|0|0;นฤมล แหละหมัด|RG|13|0|0|0;อรพิน อ่อนละมูล|MT|35|2|3|1;ปรัศนีย์ พิสุทธิเสรีวงศ์|RG|9|0|0|1;ชุติมันต์ ชัยชนะ|MT|29|1|1|1;ปุณยนุช แก้วคำสมบัติ|MT|25|1|0|1;ทานตะวัน ภูวรณ์|MT|24|1|0|2;กฤษดา รุ่งกิจคณธร|MT|17|0|1|1;สุทธิพงษ์ บัวใหญ่|RG|15|1|0|0;นันทวรรณ เงินรัตน์|MT|28|2|6|1;วิภารัตน์ พ้วงจำนงค์|MT|23|0|0|0;ทวีโชค จันทร์นอก|BK|4|0|0|0;มินท์มันตา จิโรชชัยเกียรติ|MT|35|0|0|1;ปรัศนีย์ พิสุทธิเสรีวงศ์|MT|37|2|2|0;กฤษดา รุ่งกิจคณธร|RG|9|0|0|1;เสกสัน พันธุ|RG|4|1|1|0;ธนโชติ วงษ์ศรี|BK|3|0|0|0;ณัฐภาสรณ์ ศรีสวัสดิ์|MT|31|0|1|0;นภัสนันท์ นุกิจ|MT|23|3|2|1'.split(';').forEach(function(l){var a=l.split('|');if(selD&&selD.indexOf(DN[a[1]])<0)return;var o=M[a[0]]=M[a[0]]||{n:a[0],h:0,r:0};o.h+=+a[2];o.r+=+a[3]+ +a[4]+ +a[5]});
-    document.getElementById('t5t').textContent='ลาออกแยกตาม PC Sup'+(selD?' · '+selD.join(' + '):'');
-    var L=Object.keys(M).map(function(k){return M[k]}).filter(function(o){return o.h>=10});
+    var M={};'อรพิน อ่อนละมูล|BK|P|9|1|0|0;ณัฏฐ์วัฒน์ คำเกิด|MT|P|38|0|1|1;ธนโชติ วงษ์ศรี|MT|P|36|0|0|2;ณัฐพล สิงห์โต|RG|P|11|0|0|0;นภัสนันท์ นุกิจ|BK|P|7|1|0|0;อรวรรณ สวัสดี|RG|P|21|0|2|0;หนึ่งหทัย เชื้อน้อย|BK|P|10|0|0|1;ทานตะวัน ภูวรณ์|RG|P|15|0|1|0;กัฌปนาทมณี อนุมาตย์|RG|P|17|0|0|0;อภิมน ดินดำ|RG|P|15|0|1|0;หนึ่งหทัย เชื้อน้อย|MT|P|22|3|2|1;ก้องเกียรติ ช้อยชาญชัยกุล|RG|P|20|1|0|1;ณัฐภาสรณ์ ศรีสวัสดิ์|RG|P|18|0|1|0;ณัฐวุฒิ ตะมะวิโมก|MT|P|22|0|1|0;วิภารัตน์ พ้วงจำนงค์|RG|P|7|0|0|0;สุรศักดิ์ สิงห์วี|RG|P|10|0|0|0;ชุติมันต์ ชัยชนะ|RG|P|27|1|2|0;นันทวรรณ เงินรัตน์|BK|P|7|0|0|0;ณัฏฐ์วัฒน์ คำเกิด|RG|P|13|0|0|1;มินท์มันตา จิโรชชัยเกียรติ|RG|P|8|0|0|1;ก้องเกียรติ ช้อยชาญชัยกุล|MT|P|15|0|0|0;กัฌปนาทมณี อนุมาตย์|MT|P|37|1|1|0;วชิระ บุตรนวน|RG|P|18|0|0|0;ทวีโชค จันทร์นอก|MT|P|31|1|0|0;ปุณยนุช แก้วคำสมบัติ|RG|P|12|0|0|0;วชิระ บุตรนวน|MT|P|27|0|0|0;สุรศักดิ์ สิงห์วี|MT|P|36|2|0|2;ทวีโชค จันทร์นอก|RG|P|10|0|0|0;ณัฐพล สิงห์โต|MT|P|39|2|0|0;ณัฐวุฒิ ตะมะวิโมก|BK|P|14|0|0|1;อภิมน ดินดำ|MT|P|34|1|2|1;เสกสัน พันธุ|MT|P|42|0|1|0;อรวรรณ สวัสดี|MT|P|31|1|1|1;สุทธิพงษ์ บัวใหญ่|MT|P|30|2|1|2;นฤมล แหละหมัด|MT|P|28|0|0|0;นฤมล แหละหมัด|RG|P|13|0|0|0;อรพิน อ่อนละมูล|MT|C|3|0|0|0;ปรัศนีย์ พิสุทธิเสรีวงศ์|RG|P|9|0|0|1;ชุติมันต์ ชัยชนะ|MT|P|28|1|0|1;ปุณยนุช แก้วคำสมบัติ|MT|P|25|1|0|1;ทานตะวัน ภูวรณ์|MT|P|24|1|0|2;กฤษดา รุ่งกิจคณธร|MT|P|17|0|1|1;สุทธิพงษ์ บัวใหญ่|RG|P|15|1|0|0;นันทวรรณ เงินรัตน์|MT|P|28|2|4|1;อรพิน อ่อนละมูล|MT|P|32|2|3|2;วิภารัตน์ พ้วงจำนงค์|MT|P|23|0|0|0;ทวีโชค จันทร์นอก|BK|P|4|0|0|0;มินท์มันตา จิโรชชัยเกียรติ|MT|P|35|0|0|1;ปรัศนีย์ พิสุทธิเสรีวงศ์|MT|P|37|2|2|0;กฤษดา รุ่งกิจคณธร|RG|P|9|0|0|1;เสกสัน พันธุ|RG|P|4|1|1|0;ธนโชติ วงษ์ศรี|BK|P|3|0|0|0;ณัฐภาสรณ์ ศรีสวัสดิ์|MT|P|31|0|1|0;นภัสนันท์ นุกิจ|MT|P|22|3|1|1;ธนโชติ วงษ์ศรี|MT|C|3|0|0|0;นฤมล แหละหมัด|MT|C|1|0|0|0;ณัฐพล สิงห์โต|MT|C|1|0|0|0;นภัสนันท์ นุกิจ|MT|C|1|0|1|0;กัฌปนาทมณี อนุมาตย์|MT|C|2|0|1|0;ชุติมันต์ ชัยชนะ|MT|C|1|0|1|0;หนึ่งหทัย เชื้อน้อย|MT|C|0|0|1|0;นันทวรรณ เงินรัตน์|MT|C|0|0|2|0'.split(';').forEach(function(l){var a=l.split('|');if(selD&&selD.indexOf(DN[a[1]])<0)return;if(grp!=='all'&&(grp==='chem')!==(a[2]==='C'))return;var o=M[a[0]]=M[a[0]]||{n:a[0],h:0,r:0};o.h+=+a[3];o.r+=+a[4]+ +a[5]+ +a[6]});
+    document.getElementById('t5t').textContent='ลาออกแยกตาม PC Sup'+(selD?' · '+selD.join(' + '):'')+(grp==='all'?'':' · '+GL[grp]);
+    var minT=grp==='chem'?1:10;
+    var L=Object.keys(M).map(function(k){return M[k]}).filter(function(o){return o.h>=minT});
     var H=0,R=0;L.forEach(function(o){H+=o.h;R+=o.r;o.p=o.r/o.h});
     var avg=H?R/H:0,pc=function(v){return (Math.round(v*1000)/10).toFixed(1)+'%'};
     var hi=L.filter(function(o){return o.p>avg}).length,z=L.filter(function(o){return o.r===0}).sort(function(a,b){return b.h-a.h});
-    var K=[['จำนวนทีม Sup',L.length,'ทีม','พนักงาน '+f(H)+' คน (ทีมละ 10 คนขึ้นไป)',0],
+    var K=[['จำนวนทีม Sup',L.length,'ทีม','พนักงาน '+f(H)+' คน (ทีมละ '+minT+' คนขึ้นไป)',0],
       ['ลาออก 3 เดือนเฉลี่ย',pc(avg),'','ลาออก '+R+' คน ÷ พนักงานในทีม',0],
       ['ทีมที่สูงกว่าค่าเฉลี่ย',hi,'ทีม','จาก '+L.length+' ทีม',1],
       ['ทีมที่ไม่มีคนลาออก',z.length,'ทีม','ตลอด ส.ค.–ต.ค.',0]];
     document.getElementById('uk').innerHTML=L.length?K.map(function(x){return '<div class="kpi'+(x[4]?' alert':'')+'"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</div><div class="n">'+x[3]+'</div></div>'}).join(''):'';
     var top=L.slice().sort(function(a,b){return b.p-a.p||b.r-a.r}).slice(0,12),mx=Math.max.apply(null,top.map(function(o){return o.p}).concat([0.01]));
-    document.getElementById('urank').innerHTML=L.length?top.map(function(o){return '<div class="urow"><span class="nm">'+esc(o.n)+'</span><div class="tr"><i style="width:'+(o.p/mx*100)+'%;background:'+(o.p>avg?'var(--org)':'#8684b4')+'"></i></div><span class="vv"><b>'+pc(o.p)+'</b> <span>· '+o.r+' จาก '+o.h+' คน</span></span></div>'}).join(''):'<div class="note">ฝ่ายที่เลือกไม่มีทีม Sup ที่มีพนักงานตั้งแต่ 10 คน</div>';
+    document.getElementById('urank').innerHTML=L.length?top.map(function(o){return '<div class="urow"><span class="nm">'+esc(o.n)+'</span><div class="tr"><i style="width:'+(o.p/mx*100)+'%;background:'+(o.p>avg?'var(--org)':'#8684b4')+'"></i></div><span class="vv"><b>'+pc(o.p)+'</b> <span>· '+o.r+' จาก '+o.h+' คน</span></span></div>'}).join(''):'<div class="note">ฝ่ายหรือกลุ่มที่เลือกไม่มีทีม Sup ที่เข้าเกณฑ์</div>';
     document.getElementById('uzero').innerHTML=z.map(function(o){return '<div class="zrow"><span>'+esc(o.n)+'</span><span>'+o.h+' คน</span></div>'}).join('')||'<div class="note" style="border:0">ไม่มีทีมที่ไม่มีคนลาออก</div>';
     document.getElementById('unote').textContent='ทีมเล็กแกว่งง่าย: ลาออก 1 คนในทีม 10 คนเท่ากับ 10% จึงแสดงจำนวนคนควบคู่เสมอ';
+  }
+
+
+  /* ---------- slide 6: performance ---------- */
+  function perf(){
+    var ALLMED=0.8834015757941023,T='HP,0,71,1033,8;DH,0,66,1083,8;SGH,0,65,1155,8;HP,0,64,800,8;DH,0,40,890,8;SGH,0,37,491,8;DH,0,24,713,8;SGH,0,24,1108,8;SGH,0,23,605,8;SGH,0,17,947,8;HP,0,15,799,8;DH,0,15,904,8;HP,0,14,1009,8;HWH,0,14,1060,8;HP,0,13,278,8;SGH,0,13,1072,8;HP,0,10,1009,8;HP,0,8,817,8;TWD,0,8,876,8;TWD,0,7,906,8;HP,0,5,706,6;SGH,0,4,664,5;HP,0,3,512,4;TWD,0,2,568,3;HP,0,1,477,2;TWD,1,1,825,2;โฮมเพ้นท์,0,1,395,1;SGH,0,5,1102,6;SGH,0,9,681,9;TWD,0,1,941,2;TWD,0,14,731,9;TWD,0,0,1018,1;DH,0,5,861,6;TWD,1,14,908,9;HP,0,109,588,9;TWD,0,16,846,9;TWD,0,62,847,9;SGH,0,45,872,9;TWD,0,24,731,9;HP,0,21,1034,9;TWD,0,16,956,9;TWD,1,16,795,9;HP,0,15,738,9;TWD,1,15,795,9;TWD,1,11,958,9;HP,0,6,915,7;DH,0,5,1068,6;TWD,0,4,537,5;HP,0,3,850,4;HP,0,2,816,3;TWD,1,1,567,2;SGH,0,0,446,1;HP,0,0,303,1;TWD,0,0,684,1;TWD,0,4,937,5;SGH,0,28,775,10;TWD,0,0,811,1;HP,0,1,225,2;TWD,0,29,877,10;HP,0,29,546,10;TWD,0,24,586,10;TWD,0,21,772,10;HP,0,21,1088,10;TWD,0,20,943,10;HP,0,17,473,10;HP,0,11,882,10;HP,0,10,472,10;TWD,0,7,780,8;HP,0,7,1105,7;SGH,0,5,906,6;HP,0,4,760,5;HP,0,3,575,4;HP,0,0,814,1'.split(';').map(function(l){var a=l.split(',');return {c:a[0],k:+a[1],t:+a[2],p:+a[3]/1000,m:+a[4]}});
+    var chem=grp==='chem';
+    if(grp==='paint')T=T.filter(function(x){return !x.k});
+    document.getElementById('t6t').textContent='ผลงานร้านของ PC ที่ลาออก ส.ค.–ต.ค.'+(grp==='all'?'':' · '+GL[grp]);
+    var n=T.length,pc=function(v){return (Math.round(v*1000)/10).toFixed(1)+'%'};
+    if(chem||!n){document.getElementById('pk').innerHTML='';document.getElementById('pbn').innerHTML='';document.getElementById('pchart').innerHTML='<text x="350" y="160" text-anchor="middle" font-size="18" fill="#6b6a66">ไม่มีข้อมูลยอดขายเคมีในไฟล์ Sales out</text>';document.getElementById('pchains').innerHTML='';document.getElementById('pnote').textContent='';return}
+    var lv=function(p){return p>=1?2:p>=0.8?1:0};
+    var G=[[],[],[]];T.forEach(function(x){G[lv(x.p)].push(x)});
+    var avg=function(a,f){return a.length?a.reduce(function(s,x){return s+f(x)},0)/a.length:0};
+    var ps=T.map(function(x){return x.p}).sort(function(a,b){return a-b}),med=ps[Math.floor(n/2)];
+    var short=T.filter(function(x){return x.m<=1}).length;
+    var K=[['ลาออกทั้งหมด ส.ค.–ต.ค.',n,'คน','เฉลี่ย '+(Math.round(n/3*10)/10)+' คนต่อเดือน',0],
+      ['ผลงานต่ำ (ต่ำกว่า 80%)',G[0].length,'คน',pc(G[0].length/n)+' ของ '+n+' คน',1],
+      ['ปานกลาง (80–99%)',G[1].length,'คน',pc(G[1].length/n),0],
+      ['ดี (ตั้งแต่ 100%)',G[2].length,'คน',pc(G[2].length/n),0]];
+    document.getElementById('pbn').innerHTML='<b>ผลงานร้าน</b> = ยอดขาย Beger ÷ เป้า · ร้านของคนที่ลาออกมีค่ากลาง <b>'+pc(med)+'</b> เทียบกับร้านทั้งหมดในไฟล์ <b>'+pc(ALLMED)+'</b> (ส.ค.–ต.ค.)';
+    document.getElementById('pk').innerHTML=K.map(function(x){return '<div class="kpi'+(x[4]?' alert':'')+'"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</div><div class="n">'+x[3]+'</div></div>'}).join('');
+    var L=[['ต่ำ','ต่ำกว่า 80%','var(--org)',0],['ปานกลาง','80–99%','#8684b4',1],['ดี','ตั้งแต่ 100%','#393685',2]],W=700,Ht=330,mt=44,mb=70,ih=Ht-mt-mb,mx=Math.max.apply(null,G.map(function(g){return g.length}).concat([1])),s='';
+    s+='<line x1="30" x2="'+(W-8)+'" y1="'+(mt+ih)+'" y2="'+(mt+ih)+'" stroke="#b9b6ad"/>';
+    L.forEach(function(l,i){var g=G[l[3]],cx=30+(W-38)/3*(i+0.5),h=g.length/mx*ih,top=mt+ih-h;
+      s+='<rect x="'+(cx-52)+'" y="'+top+'" width="104" height="'+h+'" rx="5" fill="'+l[2]+'"/>';
+      s+='<text x="'+cx+'" y="'+(top-22)+'" text-anchor="middle" font-size="20" font-weight="600" fill="#1d1d1b">'+g.length+' คน</text><text x="'+cx+'" y="'+(top-6)+'" text-anchor="middle" font-size="13.5" fill="#6b6a66">'+pc(g.length/n)+'</text>';
+      s+='<text x="'+cx+'" y="'+(mt+ih+22)+'" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1b">'+l[0]+' <tspan font-weight="400" fill="#6b6a66">('+l[1]+')</tspan></text>';
+      s+='<text x="'+cx+'" y="'+(mt+ih+44)+'" text-anchor="middle" font-size="14" fill="#1d1d1b">อายุงานเฉลี่ย '+(g.length?(Math.round(avg(g,function(x){return x.t})*10)/10).toFixed(1):'—')+' เดือน</text>'});
+    document.getElementById('pchart').innerHTML=s;
+    var cs={};T.forEach(function(x){var o=cs[x.c]=cs[x.c]||[0,0,0];o[lv(x.p)]++});
+    var names=Object.keys(cs).sort(function(a,b){var A=cs[a],B=cs[b];return (B[0]+B[1]+B[2])-(A[0]+A[1]+A[2])}),cm=Math.max.apply(null,names.map(function(k){var o=cs[k];return o[0]+o[1]+o[2]}));
+    document.getElementById('pchains').innerHTML='<div class="prow ph"><span>ห้าง</span><span></span><span>ต่ำ</span><span>กลาง</span><span>ดี</span><span>รวม</span><span>% ต่ำ</span></div>'+names.map(function(k){var o=cs[k],t=o[0]+o[1]+o[2],cl=['var(--org)','#8684b4','#393685'];
+      return '<div class="prow"><span>'+esc(k)+'</span><div class="stk">'+[0,1,2].map(function(j){return o[j]?'<i style="flex:'+o[j]+';background:'+cl[j]+'"></i>':''}).join('')+'</div><span class="n0'+(t>=3&&o[0]/t>=0.5?' hot':'')+'">'+o[0]+'</span><span class="n">'+o[1]+'</span><span class="n">'+o[2]+'</span><span class="n tot">'+t+'</span><span class="n0'+(t>=3&&o[0]/t>=0.5?' hot':'')+'">'+Math.round(o[0]/t*100)+'%</span></div>'}).join('');
+    document.getElementById('pnote').textContent='ตัวเลขในตารางเป็นจำนวนคน (PC) ที่ลาออก ไม่ใช่จำนวนสาขา · % ต่ำ = ต่ำ ÷ รวม · ทำงานไม่เกิน 1 เดือนในปีนี้ '+short+' คน ผลงานจากเดือนเดียวแกว่งง่าย · คำนวณจากยอดรวมตั้งแต่เดือนที่เริ่มงานในปี 2026 (หรือ ม.ค.) ถึงเดือนที่ลาออก';
   }
 
   /* ---------- wiring ---------- */
@@ -517,13 +596,18 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     document.addEventListener('click',function(e){if(!d.contains(e.target))d.classList.remove('open')});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')d.classList.remove('open')});
   });
+  document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){
+    grp=b.getAttribute('data-g');setS();
+    document.querySelectorAll('#seg button').forEach(function(x){x.classList.toggle('on',x===b)});
+    render();
+  }});
   fillSel('fChain','ทุกห้าง',CHAINS);
   fillSel('fReg','ทุกภาค',REGS);
   fillSel('fSup','ทุก PC Sup.',uniq(S.map(function(s){return s.sup})).sort(function(a,b){return a.localeCompare(b,'th')}));
   document.getElementById('fQ').oninput=stores;
   document.getElementById('fVac').onchange=stores;
   document.getElementById('xbtn').onclick=exportXlsx;
-  render();chart();chains();stores();window.__t4=1;tenure();sups();fit();
+  render();chart();chains();stores();window.__t4=1;tenure();perf();sups();fit();
 })();
 </script>
 </body>
