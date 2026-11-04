@@ -190,7 +190,7 @@ tr.total td{border-top:1.5px solid #c7c6dc;background:#ecebf6}
     <div class="filters"><span class="lab">เดือน</span><div class="dd" id="mdd"><button type="button" class="dd-btn sm" id="mbtn" aria-haspopup="listbox"><span id="mlab"></span><svg viewBox="0 0 14 14" fill="none" stroke="#6b6a66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l5 5 5-5"/></svg></button><div class="dd-menu" id="mmenu" role="listbox"></div></div></div>
   </div>
   <table id="tbl"></table>
-  <p class="note"><span class="dot"></span>แดง = ขาดตั้งแต่ 10 คน หรือลาออกเกิน 4% ของพนักงาน · ขาดคน = กรอบ − Active (ติดลบ = เกินกรอบ) · กรอบ/Active/พนักงานเป็นค่าปัจจุบัน ไม่เปลี่ยนตามเดือน · "ร้านอื่น ๆ" = ร้านไม่มีรหัสเครือ</p>
+  <p class="note"><span class="dot"></span>แดง = ขาดคน (กรอบมากกว่า Active) หรือลาออกเกิน 4% ของพนักงาน · ขาดคน = กรอบ − Active (ติดลบ = เกินกรอบ) · กรอบ/Active/พนักงานเป็นค่าปัจจุบัน ไม่เปลี่ยนตามเดือน · "ร้านอื่น ๆ" = ร้านไม่มีรหัสเครือ</p>
   <div class="foot"><span>ที่มา Google ชีต ทะเบียนพนักงาน</span><span>2 / 6</span></div>
 </section></div>
 
@@ -409,7 +409,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     var rowHtml=function(r,isTotal){
       var vac=r.plan-r.act,fill=r.plan?r.act/r.plan:null,rm=r.hc?r.res[i]/r.hc:0;
       var vacTxt=r.plan?(vac<0?'−'+Math.abs(vac):vac):'—';
-      var vcls=vac>=10?' class="bad"':'',rcls=rm>0.04?' class="bad"':'';
+      var vcls=vac>0?' class="bad"':'',rcls=rm>0.04?' class="bad"':'';
       var bar=fill==null?'—':'<span class="fill"><span>'+p(fill)+'</span><i><em style="width:'+Math.min(100,fill*100)+'%"></em></i></span>';
       return '<tr'+(isTotal?' class="total"':'')+'><td>'+r.name+'</td><td>'+f(r.stores)+'</td><td>'+f(r.hc)+'</td><td>'+(r.plan?f(r.plan):'—')+'</td><td'+vcls+'>'+vacTxt+'</td><td>'+bar+'</td><td>'+f(r.res[i])+'</td><td'+rcls+'>'+p(rm)+'</td><td>'+f(r.hire[i])+'</td></tr>';
     };
