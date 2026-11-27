@@ -1,0 +1,29 @@
+{
+  "name": "สรุปกำลังคน PC Modern Trade",
+  "short_name": "กำลังคน PC",
+  "description": "รายงานรับเข้า ลาออก และอัตราบรรจุ PC Modern Trade",
+  "lang": "th",
+  "start_url": "./Report%20Model%20PC_MDT.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1e45",
+  "theme_color": "#0b5cad",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
